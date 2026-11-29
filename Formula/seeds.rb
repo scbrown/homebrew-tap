@@ -9,12 +9,12 @@ class Seeds < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/intigraph/seeds/releases/download/seeds-ai-v0.31.7/sd-seeds-ai-v0.31.7-aarch64-apple-darwin.tar.gz"
-      sha256 "6e2892ada0b8692a4780628a06af7155143d604f5a05e9de430abfa0a134a5de"
+      url "https://github.com/intigraph/seeds/releases/download/seeds-ai-v0.31.8/sd-seeds-ai-v0.31.8-aarch64-apple-darwin.tar.gz"
+      sha256 "b9bc598648d05600ae5e42274c368c67bb266e368f49ecd6a85d3d251f6ef7ce"
     end
     on_intel do
-      url "https://github.com/intigraph/seeds/releases/download/seeds-ai-v0.31.7/sd-seeds-ai-v0.31.7-x86_64-apple-darwin.tar.gz"
-      sha256 "fa5f521de9d3923a379887f507fefa7984e4d9e8acc8756e2e5601deb214f197"
+      url "https://github.com/intigraph/seeds/releases/download/seeds-ai-v0.31.8/sd-seeds-ai-v0.31.8-x86_64-apple-darwin.tar.gz"
+      sha256 "fbc1e8881b11fefee97e603f8edbb346dfcf7e6144c8023e0c922e588f95dbd2"
     end
   end
 
