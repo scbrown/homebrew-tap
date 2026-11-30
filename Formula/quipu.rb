@@ -9,12 +9,12 @@ class Quipu < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/intigraph/quipu/releases/download/quipu-ai-v0.19.7/quipu-quipu-ai-v0.19.7-aarch64-apple-darwin.tar.gz"
-      sha256 "ed0184351aeda27937a8ea9a8be04b3e84e8b8f6000eb9b187ace0fc7e4ef351"
+      url "https://github.com/intigraph/quipu/releases/download/quipu-ai-v0.19.8/quipu-quipu-ai-v0.19.8-aarch64-apple-darwin.tar.gz"
+      sha256 "75c14a9052d276ce54e546fff2f7cda704af612275eac2ae1950eaaade20c6f8"
     end
     on_intel do
-      url "https://github.com/intigraph/quipu/releases/download/quipu-ai-v0.19.7/quipu-quipu-ai-v0.19.7-x86_64-apple-darwin.tar.gz"
-      sha256 "f5299ec4b32b07496aeb16ff3e299f4a3052ad0a72be59e917d6c9ea5928e1d7"
+      url "https://github.com/intigraph/quipu/releases/download/quipu-ai-v0.19.8/quipu-quipu-ai-v0.19.8-x86_64-apple-darwin.tar.gz"
+      sha256 "9cbfd317aeb89283b634c2094041bc32ece62c8f2c0aedcba59f440df2a4dc06"
     end
   end
 
