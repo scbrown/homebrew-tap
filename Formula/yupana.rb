@@ -9,12 +9,12 @@ class Yupana < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/intigraph/yupana/releases/download/v0.24.1/yupana-v0.24.1-aarch64-apple-darwin.tar.gz"
-      sha256 "da31f750a9c6256df325f520d481abe87a369c7c8db75991c87daac7adbae423"
+      url "https://github.com/intigraph/yupana/releases/download/v0.24.2/yupana-v0.24.2-aarch64-apple-darwin.tar.gz"
+      sha256 "e740aaf1c68cb3c8d56051fc9fd50d086a589d96275c4af7757dd0df8dcd911e"
     end
     on_intel do
-      url "https://github.com/intigraph/yupana/releases/download/v0.24.1/yupana-v0.24.1-x86_64-apple-darwin.tar.gz"
-      sha256 "df405a0cdc1c507d8418dd613c15bb8a72cf481a9944151f686c0c34caa438b9"
+      url "https://github.com/intigraph/yupana/releases/download/v0.24.2/yupana-v0.24.2-x86_64-apple-darwin.tar.gz"
+      sha256 "2cb0319f5efebd35bc3b17f14e61a2ad27c61cd9a091ed2194d07f253f11f810"
     end
   end
 
