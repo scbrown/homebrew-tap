@@ -10,12 +10,12 @@ class Caboodle < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/intigraph/tambo/releases/download/v0.18.7/caboodle-v0.18.7-aarch64-apple-darwin.tar.gz"
-      sha256 "e434d56a1e7c00c0cf17df02fc6970dcff08d28e0badde199854a8247090a18a"
+      url "https://github.com/intigraph/tambo/releases/download/v0.18.8/caboodle-v0.18.8-aarch64-apple-darwin.tar.gz"
+      sha256 "8f06346a67d3b61f1f0991f22c40aba39d6555957e6f4b8511f8682b7f8d2c2b"
     end
     on_intel do
-      url "https://github.com/intigraph/tambo/releases/download/v0.18.7/caboodle-v0.18.7-x86_64-apple-darwin.tar.gz"
-      sha256 "bdc839e06cdfece662b0d2df69885cce5ef54b0fc9561cc40ea663c308025d67"
+      url "https://github.com/intigraph/tambo/releases/download/v0.18.8/caboodle-v0.18.8-x86_64-apple-darwin.tar.gz"
+      sha256 "03fd3cc6ad6fa9d19680302cd229f2b9a74e7dd28ae529693254634e670f7faf"
     end
   end
 
