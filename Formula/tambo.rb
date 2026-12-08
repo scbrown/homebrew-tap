@@ -9,12 +9,12 @@ class Tambo < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/intigraph/tambo/releases/download/v0.19.0/tambo-v0.19.0-aarch64-apple-darwin.tar.gz"
-      sha256 "9578f30b7f25a16d05152b4aef54aec034acdb83fb744814e158f3bb6fdadbb9"
+      url "https://github.com/intigraph/tambo/releases/download/v0.19.1/tambo-v0.19.1-aarch64-apple-darwin.tar.gz"
+      sha256 "ecb6cdf3527fd252aa97662b7d48fd4b51b110fa97b25db62a03a4cdfee31afc"
     end
     on_intel do
-      url "https://github.com/intigraph/tambo/releases/download/v0.19.0/tambo-v0.19.0-x86_64-apple-darwin.tar.gz"
-      sha256 "586551c41bc0da427fbed052243f9ee2c6aed4b486b5a8c3e835fe8b07567312"
+      url "https://github.com/intigraph/tambo/releases/download/v0.19.1/tambo-v0.19.1-x86_64-apple-darwin.tar.gz"
+      sha256 "2700028fbc14d459ad28e476c4d8bf3aa41b166e7f4460fec04bd86eca85c82b"
     end
   end
 
