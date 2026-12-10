@@ -129,7 +129,9 @@ jobs:
 
   publish:
     needs: [source, build]
-    runs-on: macos-15
+    # Keep ARM coverage in build; publication only needs a native Brew host.
+    # Intel avoids the hosted ARM capacity queue after both archives are ready.
+    runs-on: macos-15-intel
     permissions:
       contents: write
       actions: write
