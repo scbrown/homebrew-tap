@@ -1,7 +1,8 @@
 name: test
 
 # Proves every formula in this checkout installs, runs and passes audit on both
-# macOS architectures. Runs on pull requests and on pushes to main.
+# macOS architectures. ARM remains visible as an advisory check while hosted
+# ARM runners are unreliable. Runs on pull requests and on pushes to main.
 on:
   pull_request:
   push:
@@ -28,6 +29,8 @@ jobs:
       fail-fast: false
       matrix:
         os: [macos-latest, macos-15-intel]
+    # Keep hosted ARM capacity failures from blocking the required Intel check.
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
