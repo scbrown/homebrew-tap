@@ -5,8 +5,8 @@
 class Shantytown < Formula
   desc "Small harness for running a crew of coding agents"
   homepage "https://github.com/scbrown/shantytown"
-  url "https://github.com/intigraph/shantytown/releases/download/v0.38.2/shantytown-0.38.2-py3-none-any.whl", using: :nounzip
-  sha256 "4c6112f97617b2ade4b5b0844ce9bb9b87341a67172c4720abdeb51f1b5421b7"
+  url "https://github.com/intigraph/shantytown/releases/download/v0.38.3/shantytown-0.38.3-py3-none-any.whl", using: :nounzip
+  sha256 "892b010a1587d0d349adeea585cdb33b7b1fe7aafa51f6d4ca5db1cafcfd8ea5"
   license "MIT"
 
   depends_on "python@3.13"
