@@ -9,12 +9,12 @@ class DesirePath < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/intigraph/desire-path/releases/download/v0.14.1/desire-path_0.14.1_darwin_arm64.tar.gz"
-      sha256 "fba62c4d6973b4416bc92b1e5f5b19d0b8d2875b582ed5e238d8eb03ed562117"
+      url "https://github.com/intigraph/desire-path/releases/download/v0.14.2/desire-path_0.14.2_darwin_arm64.tar.gz"
+      sha256 "c3a288a45bb47d24b2e9fb1bf6176c0b1c823cf828b8afdf1f64a297e162c45e"
     end
     on_intel do
-      url "https://github.com/intigraph/desire-path/releases/download/v0.14.1/desire-path_0.14.1_darwin_amd64.tar.gz"
-      sha256 "7fd9f23056d35b0c356bede5628104192ac7a2ac80692fd44e169155aefd8702"
+      url "https://github.com/intigraph/desire-path/releases/download/v0.14.2/desire-path_0.14.2_darwin_amd64.tar.gz"
+      sha256 "170fcfb9e14e4f47f6ba94f3665fcfe2f0517ceb3da04b9c6584259e5334cea3"
     end
   end
 
