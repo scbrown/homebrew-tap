@@ -5,8 +5,8 @@
 class Chaski < Formula
   desc "Reactions and notifications when your knowledge graph changes"
   homepage "https://github.com/intigraph/chaski"
-  url "https://github.com/intigraph/chaski/releases/download/v0.16.2/chaski_reactor-0.16.2-py3-none-any.whl", using: :nounzip
-  sha256 "3ce62cb1d5ff92c9e503cab141f5de5a2c5ddd0d4c3d1902f9de9329562714f1"
+  url "https://github.com/intigraph/chaski/releases/download/v0.21.0/chaski_reactor-0.21.0-py3-none-any.whl", using: :nounzip
+  sha256 "727b1d24dce04291aa4a7facd9c7c4c8d1217585b30b11705c360a000d5ef8e1"
   license "Apache-2.0"
 
   depends_on "python@3.12"
@@ -43,6 +43,16 @@ class Chaski < Formula
       PYTHONPATH="#{site}" exec "#{python}" -c "import sys; from external_event import main; sys.exit(main())" "$@"
     SH
     chmod 0755, bin/"chaski-event"
+    (bin/"chaski-forgejo-main-red").write <<~SH
+      #!/bin/bash
+      PYTHONPATH="#{site}" exec "#{python}" -c "import sys; from forgejo_main_red import main; sys.exit(main())" "$@"
+    SH
+    chmod 0755, bin/"chaski-forgejo-main-red"
+    (bin/"chaski-github-merge-notice").write <<~SH
+      #!/bin/bash
+      PYTHONPATH="#{site}" exec "#{python}" -c "import sys; from github_merge_notice import main; sys.exit(main())" "$@"
+    SH
+    chmod 0755, bin/"chaski-github-merge-notice"
     (bin/"chaski-github-notify").write <<~SH
       #!/bin/bash
       PYTHONPATH="#{site}" exec "#{python}" -c "import sys; from github_notify import main; sys.exit(main())" "$@"
@@ -83,6 +93,11 @@ class Chaski < Formula
       PYTHONPATH="#{site}" exec "#{python}" -c "import sys; from pr_lifecycle import main; sys.exit(main())" "$@"
     SH
     chmod 0755, bin/"chaski-pr-lifecycle"
+    (bin/"chaski-ready-work").write <<~SH
+      #!/bin/bash
+      PYTHONPATH="#{site}" exec "#{python}" -c "import sys; from ready_work import main; sys.exit(main())" "$@"
+    SH
+    chmod 0755, bin/"chaski-ready-work"
     (bin/"chaski-recovery-migration").write <<~SH
       #!/bin/bash
       PYTHONPATH="#{site}" exec "#{python}" -c "import sys; from recovery_migration import main; sys.exit(main())" "$@"
@@ -98,6 +113,11 @@ class Chaski < Formula
       PYTHONPATH="#{site}" exec "#{python}" -c "import sys; from source_epoch_migration import main; sys.exit(main())" "$@"
     SH
     chmod 0755, bin/"chaski-source-epoch-migrate"
+    (bin/"chaski-stale-blocker").write <<~SH
+      #!/bin/bash
+      PYTHONPATH="#{site}" exec "#{python}" -c "import sys; from stale_blocker import main; sys.exit(main())" "$@"
+    SH
+    chmod 0755, bin/"chaski-stale-blocker"
     (bin/"chaski-state-key-migrate").write <<~SH
       #!/bin/bash
       PYTHONPATH="#{site}" exec "#{python}" -c "import sys; from state_key_migration import main; sys.exit(main())" "$@"
@@ -108,6 +128,8 @@ class Chaski < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/chaski --version")
     system bin/"chaski-event", "--help"
+    system bin/"chaski-forgejo-main-red", "--help"
+    system bin/"chaski-github-merge-notice", "--help"
     system bin/"chaski-github-notify", "--help"
     system bin/"chaski-github-routes", "--help"
     system bin/"chaski-github-watch", "--help"
@@ -116,9 +138,11 @@ class Chaski < Formula
     system bin/"chaski-once", "--help"
     system bin/"chaski-outbox-disposition", "--help"
     system bin/"chaski-pr-lifecycle", "--help"
+    system bin/"chaski-ready-work", "--help"
     system bin/"chaski-recovery-migration", "--help"
     system bin/"chaski-scheduled-expiry", "--help"
     system bin/"chaski-source-epoch-migrate", "--help"
+    system bin/"chaski-stale-blocker", "--help"
     system bin/"chaski-state-key-migrate", "--help"
     system Formula["python@3.12"].opt_bin/"python3.12", "-c", "import sys; sys.path.insert(0, '#{libexec}/site'); import yaml"
   end
