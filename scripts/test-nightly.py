@@ -23,6 +23,9 @@ spec.loader.exec_module(prepare)
 spec = importlib.util.spec_from_file_location("candidate", __file__.replace("test-nightly.py", "render-nightly-candidate.py"))
 candidate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(candidate)
+spec = importlib.util.spec_from_file_location("fresh", __file__.replace("test-nightly.py", "check-nightly-fresh.py"))
+fresh = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(fresh)
 
 
 def release(tag, prerelease=False, draft=False):
@@ -198,6 +201,46 @@ class CandidateControls(unittest.TestCase):
             arm.write_bytes(b"corrupt")
             with self.assertRaisesRegex(ValueError, "checksum identity mismatch"):
                 candidate.candidate(self.root, assets, self.version, self.sha)
+
+
+class FreshnessControls(unittest.TestCase):
+    root = Path(__file__).resolve().parents[1]
+
+    def formula(self, stamp):
+        return f'class CaboodleNightly < Formula\n  version "0.19.7-nightly.{stamp}.9df531c22b27"\nend\n'
+
+    def test_fresh_and_stale_bounds(self):
+        from datetime import datetime, timedelta, timezone
+        now = datetime(2026, 12, 13, 20, 0, tzinfo=timezone.utc)
+        bound = timedelta(hours=48)
+        ok, built, _ = fresh.check(self.formula("20261213182838"), now, bound)
+        self.assertTrue(ok)
+        self.assertEqual(built, datetime(2026, 12, 13, 18, 28, 38, tzinfo=timezone.utc))
+        self.assertTrue(fresh.check(self.formula("20261211200000"), now, bound)[0])
+        self.assertFalse(fresh.check(self.formula("20261211195959"), now, bound)[0])
+        self.assertFalse(fresh.check(self.formula("20261110000000"), now, bound)[0])
+
+    def test_unreadable_or_future_version_refuses(self):
+        from datetime import datetime, timedelta, timezone
+        now = datetime(2026, 12, 13, 20, 0, tzinfo=timezone.utc)
+        bound = timedelta(hours=48)
+        for text in ("class CaboodleNightly < Formula\nend\n",
+                     self.formula("20261213182838") + self.formula("20261212182838"),
+                     'version "0.19.7"\n'):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                fresh.check(text, now, bound)
+        with self.assertRaisesRegex(ValueError, "future"):
+            fresh.check(self.formula("20261214000000"), now, bound)
+
+    def test_committed_formula_is_parseable(self):
+        fresh.built_at((self.root / "Formula/caboodle-nightly.rb").read_text())
+
+    def test_nightly_workflow_always_checks_freshness_after_publication(self):
+        text = (self.root / ".github/workflows/nightly.yml").read_text()
+        job = text.split("\n  freshness:\n", 1)[1]
+        self.assertIn("needs: [source, build, publish]", job)
+        self.assertIn("if: always() && github.event_name != 'pull_request'", job)
+        self.assertIn("scripts/check-nightly-fresh.py", job)
 
 
 if __name__ == "__main__":
