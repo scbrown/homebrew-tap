@@ -5,8 +5,8 @@
 class Chaski < Formula
   desc "Reactions and notifications when your knowledge graph changes"
   homepage "https://github.com/intigraph/chaski"
-  url "https://github.com/intigraph/chaski/releases/download/v0.21.0/chaski_reactor-0.21.0-py3-none-any.whl", using: :nounzip
-  sha256 "727b1d24dce04291aa4a7facd9c7c4c8d1217585b30b11705c360a000d5ef8e1"
+  url "https://github.com/intigraph/chaski/releases/download/v0.21.1/chaski_reactor-0.21.1-py3-none-any.whl", using: :nounzip
+  sha256 "9a76c2d1861285a09d7cf191a5313e5acde9205466cf418002c02e7215896c69"
   license "Apache-2.0"
 
   depends_on "python@3.12"
