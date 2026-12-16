@@ -5,18 +5,18 @@
 class CaboodleNightly < Formula
   desc "Nightly Caboodle built from an exact main commit"
   homepage "https://github.com/scbrown/tambo"
-  version "0.19.7-nightly.20261213182838.9df531c22b27"
+  version "0.19.8-nightly.20261215235015.15fcb1fa10a4"
   license "MIT"
   conflicts_with "caboodle", because: "both install the same commands"
 
   on_macos do
     on_arm do
-      url "https://github.com/scbrown/homebrew-tap/releases/download/caboodle-nightly-v0.19.7-nightly.20261213182838.9df531c22b27/caboodle-v0.19.7-nightly.20261213182838.9df531c22b27-aarch64-apple-darwin.tar.gz"
-      sha256 "81105905e7c5a46180813cfbc264df594e58d1436e4470180ce36ab71161a329"
+      url "https://github.com/scbrown/homebrew-tap/releases/download/caboodle-nightly-v0.19.8-nightly.20261215235015.15fcb1fa10a4/caboodle-v0.19.8-nightly.20261215235015.15fcb1fa10a4-aarch64-apple-darwin.tar.gz"
+      sha256 "03bcf7d05439dbbf44fc00474e92f517316a05aef9c66c837a1440c7638c8c5c"
     end
     on_intel do
-      url "https://github.com/scbrown/homebrew-tap/releases/download/caboodle-nightly-v0.19.7-nightly.20261213182838.9df531c22b27/caboodle-v0.19.7-nightly.20261213182838.9df531c22b27-x86_64-apple-darwin.tar.gz"
-      sha256 "90be1802ced35b7f6e6272ba14c003d0fd14b1f7b6ee7ab570938fd35c4ea607"
+      url "https://github.com/scbrown/homebrew-tap/releases/download/caboodle-nightly-v0.19.8-nightly.20261215235015.15fcb1fa10a4/caboodle-v0.19.8-nightly.20261215235015.15fcb1fa10a4-x86_64-apple-darwin.tar.gz"
+      sha256 "83656feb4eb9b77f85275b251b7e7caf40a6d266eec0d64c51bb4ef5a62cf152"
     end
   end
 
