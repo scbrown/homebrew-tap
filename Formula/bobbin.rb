@@ -9,12 +9,12 @@ class Bobbin < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/intigraph/bobbin/releases/download/v0.39.0/bobbin-v0.39.0-aarch64-apple-darwin.tar.gz"
-      sha256 "3c1474c41e4a07c22b3cd991fa5cf0a5750c0e87d6090f6a39deb8138a3ec159"
+      url "https://github.com/intigraph/bobbin/releases/download/v0.39.1/bobbin-v0.39.1-aarch64-apple-darwin.tar.gz"
+      sha256 "c280fca008fb4beac500e3d7cb5aa3e81b3ec06daa406e316b7d15e8aa07f363"
     end
     on_intel do
-      url "https://github.com/intigraph/bobbin/releases/download/v0.39.0/bobbin-v0.39.0-x86_64-apple-darwin.tar.gz"
-      sha256 "386aaeed2f2616d583ca619bf66257d75007c8440f0ea66fbad98557c05e086f"
+      url "https://github.com/intigraph/bobbin/releases/download/v0.39.1/bobbin-v0.39.1-x86_64-apple-darwin.tar.gz"
+      sha256 "b15d4ebeea7ae390c792578c1feebbb126ada8b42d5779c8ad3dfa5a712c75fa"
     end
   end
 
